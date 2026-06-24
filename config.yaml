@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════════════════════════
+# 当前使用的数据库
+# ═══════════════════════════════════════════════════════════════
+active_database: wos
+
+# ═══════════════════════════════════════════════════════════════
+# 认证（所有数据库共享）
+# ═══════════════════════════════════════════════════════════════
+auth:
+  state_file: "./auth/wxy_state.json"
+
+# ═══════════════════════════════════════════════════════════════
+# WOS 高级检索语法
+# ═══════════════════════════════════════════════════════════════
+# TS=Topic TI=Title AB=Abstract AU=Author SO=Journal
+# PY=Year DO=DOI DT=Document Type AD=Address
+# AND / OR / NOT / SAME / NEAR/N / *
+# 例: TS="AI" AND PY=(2020-2026) AND DT=(Article OR Review Article)
+
+wos:
+  queries:
+    - >-
+      TS="artificial intelligence"
+      AND PY=(2020-2026)
+      AND DT=(Article OR Review Article)
+    - >-
+      TS="machine learning"
+      AND PY=(2020-2026)
+      AND DT=Article
+  test_size: 5
+  batch_size: 50
+
+# ═══════════════════════════════════════════════════════════════
+# 待接入: PubMed / Scopus / CNKI / ...
+# ═══════════════════════════════════════════════════════════════
+# pubmed:
+#   queries: [...]
+#   test_size: 5
+#
+# scopus:
+#   queries: [...]
+#   test_size: 5
+
+# ═══════════════════════════════════════════════════════════════
+# 安全
+# ═══════════════════════════════════════════════════════════════
+safety:
+  headless: false
+  download_timeout: 300
